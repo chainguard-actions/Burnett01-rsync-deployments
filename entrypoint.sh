@@ -46,7 +46,18 @@ LOCAL_PATH="$GITHUB_WORKSPACE/$INPUT_PATH"
 DSN="$INPUT_REMOTE_USER@$INPUT_REMOTE_HOST"
 
 # Deploy.
-sh -c "rsync $INPUT_SWITCHES -e '$RSH' $LOCAL_PATH $DSN:$INPUT_REMOTE_PATH"
+# switches are tokenized quote-aware by xargs (as the former 'sh -c' did, so
+# --exclude='.git/' keeps working) but never evaluated by a shell. The other
+# values are passed as data via the environment, not pasted into a script.
+export RSH LOCAL_PATH DSN INPUT_REMOTE_PATH
+# Fail early on an unmatched quote in switches.
+printf '%s' "$INPUT_SWITCHES" | xargs -r true >/dev/null
+# shellcheck disable=SC2016
+printf '%s' "$INPUT_SWITCHES" | xargs sh -c '
+    # LOCAL_PATH is left unquoted as upstream had it (word split/glob only, no evaluation).
+    # shellcheck disable=SC2086
+    exec rsync "$@" -e "$RSH" $LOCAL_PATH "$DSN:$INPUT_REMOTE_PATH"
+' sh
 
 # Clean up.
 source agent-stop "$GITHUB_ACTION"
