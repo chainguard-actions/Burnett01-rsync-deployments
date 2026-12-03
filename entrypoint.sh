@@ -11,6 +11,8 @@ if [ -z "$(echo "$INPUT_REMOTE_PATH" | awk '{$1=$1};1')" ]; then
     exit 1
 fi
 
+echo "::warning title=DEPRECATION-WARNING::Version 8.0.4 has been deprecated! EOL on Dec, 6th 2026! Use v9! See eol notice https://github.com/Burnett01/rsync-deployments/security/policy"
+
 # Initialize SSH and known hosts.
 source ssh-init
 source hosts-init
@@ -45,8 +47,26 @@ RSH="ssh $STRICT_HOSTKEYS_CHECKING $LEGACY_RSA_HOSTKEYS -p $INPUT_REMOTE_PORT $I
 LOCAL_PATH="$GITHUB_WORKSPACE/$INPUT_PATH"
 DSN="$INPUT_REMOTE_USER@$INPUT_REMOTE_HOST"
 
+# Split switches into positional parameters, honoring quotes the way the
+# previous 'sh -c' did, but without evaluating anything (no command
+# substitution, variable expansion or command separators). Each token is
+# re-emitted as a safely single-quoted shell word before 'set --'.
+QUOTE_ARGS=$(cat <<'EOF'
+for a do
+    printf "'%s' " "$(printf '%s' "$a" | sed "s/'/'\\\\''/g")"
+done
+EOF
+)
+set --
+if [ -n "${INPUT_SWITCHES:-}" ]; then
+    # Fails on an unmatched quote.
+    printf '%s' "$INPUT_SWITCHES" | xargs -r true >/dev/null
+    SWITCHES_QUOTED="$(printf '%s' "$INPUT_SWITCHES" | xargs -r sh -c "$QUOTE_ARGS" sh)"
+    eval "set -- $SWITCHES_QUOTED"
+fi
+
 # Deploy.
-sh -c "rsync $INPUT_SWITCHES -e '$RSH' $LOCAL_PATH $DSN:$INPUT_REMOTE_PATH"
+rsync "$@" -e "$RSH" "$LOCAL_PATH" "$DSN:$INPUT_REMOTE_PATH"
 
 # Clean up.
 source agent-stop "$GITHUB_ACTION"
