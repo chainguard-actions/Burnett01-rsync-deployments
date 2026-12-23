@@ -1,6 +1,11 @@
 {
   "owner": "Burnett01",
   "repo": "rsync-deployments",
-  "version": "",
-  "url": "https://github.com/Burnett01/rsync-deployments"
+  "version": "10.0.0",
+  "commit_sha": "eea155aea7bed53cd41c724362db5d4bb0020653",
+  "url": "https://github.com/Burnett01/rsync-deployments",
+  "policy_sha": "374911c4be584df24e6da57af2d990570ef0f859",
+  "test_policy_sha": "843adf9e4b8f85d0c08b27b9d0b09dd094b54702",
+  "test_agent_version": "2",
+  "harden_agent_version": "2"
 }
