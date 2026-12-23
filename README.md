@@ -8,6 +8,7 @@ Hardened by [Chainguard](https://www.chainguard.dev) from the upstream action at
 
 | Version | Tag | Upstream commit | Hardening report |
 |---------|-----|-----------------|------------------|
+| 10.0.0 | [`10.0.0`](https://github.com/chainguard-actions/Burnett01-rsync-deployments/tree/10.0.0) | [`eea155a`](https://github.com/Burnett01/rsync-deployments/commit/eea155aea7bed53cd41c724362db5d4bb0020653) | [`HARDENING.md`](https://github.com/chainguard-actions/Burnett01-rsync-deployments/blob/10.0.0/HARDENING.md) |
 | 7.0.2 | [`7.0.2`](https://github.com/chainguard-actions/Burnett01-rsync-deployments/tree/7.0.2) | [`fcf16a0`](https://github.com/Burnett01/rsync-deployments/commit/fcf16a05b8650e3704a3871139dce6dde00aa472) | — |
 | 8.0.3 | [`8.0.3`](https://github.com/chainguard-actions/Burnett01-rsync-deployments/tree/8.0.3) | [`7659d60`](https://github.com/Burnett01/rsync-deployments/commit/7659d600d8bdd035bb5cdfba1d4bd0dd4a307ca6) | — |
 | 8.0.4 | [`8.0.4`](https://github.com/chainguard-actions/Burnett01-rsync-deployments/tree/8.0.4) | [`54abefb`](https://github.com/Burnett01/rsync-deployments/commit/54abefb06a4a57c51dcad368c3209951c97b4c5f) | [`HARDENING.md`](https://github.com/chainguard-actions/Burnett01-rsync-deployments/blob/8.0.4/HARDENING.md) |
