@@ -2,6 +2,8 @@
 
 set -eu
 
+echo "::warning title=ESU-WARNING::Version 8.0.5 has been on support and will be EOL on Apr, 1st 2027! Use v10 or v9! See esu notice https://github.com/Burnett01/rsync-deployments/security/policy"
+
 if [ "${INPUT_DEBUG:-false}" = "true" ]; then
     set -x
 fi
@@ -44,9 +46,21 @@ fi
 RSH="ssh $STRICT_HOSTKEYS_CHECKING $LEGACY_RSA_HOSTKEYS -p $INPUT_REMOTE_PORT $INPUT_RSH"
 LOCAL_PATH="$GITHUB_WORKSPACE/$INPUT_PATH"
 DSN="$INPUT_REMOTE_USER@$INPUT_REMOTE_HOST"
+REMOTE_DEST="$DSN:$INPUT_REMOTE_PATH"
+export RSH LOCAL_PATH REMOTE_DEST
 
 # Deploy.
-sh -c "rsync $INPUT_SWITCHES -e '$RSH' $LOCAL_PATH $DSN:$INPUT_REMOTE_PATH"
+# Switches are a list that upstream split with shell quoting rules (e.g.
+# --exclude='.git/'). Tokenize them quote-aware with xargs (no evaluation of
+# the value) and exec rsync directly with each argument kept separate.
+SWITCHES_INPUT="${INPUT_SWITCHES:-}"
+if [ -n "$(printf '%s' "$SWITCHES_INPUT" | tr -d ' \t\n\r')" ]; then
+    # Fail on an unmatched quote instead of silently dropping arguments.
+    printf '%s' "$SWITCHES_INPUT" | xargs -r true >/dev/null
+    printf '%s' "$SWITCHES_INPUT" | xargs -r sh -c 'exec rsync "$@" -e "$RSH" "$LOCAL_PATH" "$REMOTE_DEST"' sh
+else
+    rsync -e "$RSH" "$LOCAL_PATH" "$REMOTE_DEST"
+fi
 
 # Clean up.
 source agent-stop "$GITHUB_ACTION"
