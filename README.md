@@ -19,6 +19,7 @@ Hardened by [Chainguard](https://www.chainguard.dev) from the upstream action at
 | 9.0.2 | [`9.0.2`](https://github.com/chainguard-actions/Burnett01-rsync-deployments/tree/9.0.2) | [`2cbb5ed`](https://github.com/Burnett01/rsync-deployments/commit/2cbb5ed94b73d111d07a40b071b1c7d3c0272435) | — |
 | 9.0.3 | [`9.0.3`](https://github.com/chainguard-actions/Burnett01-rsync-deployments/tree/9.0.3) | [`c830011`](https://github.com/Burnett01/rsync-deployments/commit/c8300118e5f66a3fe187f35763d7e65848ae205a) | — |
 | 9.0.4 | [`9.0.4`](https://github.com/chainguard-actions/Burnett01-rsync-deployments/tree/9.0.4) | [`b8733f9`](https://github.com/Burnett01/rsync-deployments/commit/b8733f9f81fe2d9c29b756e57cd373429be7bae2) | — |
+| v27 | [`v27`](https://github.com/chainguard-actions/Burnett01-rsync-deployments/tree/v27) | [`cff664f`](https://github.com/Burnett01/rsync-deployments/commit/cff664feacc97d28c0255d92718cbbbf208216db) | [`HARDENING.md`](https://github.com/chainguard-actions/Burnett01-rsync-deployments/blob/v27/HARDENING.md) |
 | v8 | [`v8`](https://github.com/chainguard-actions/Burnett01-rsync-deployments/tree/v8) | [`f58abb3`](https://github.com/Burnett01/rsync-deployments/commit/f58abb38e67a4b7dc3dee6474d89519a36acc41a) | [`HARDENING.md`](https://github.com/chainguard-actions/Burnett01-rsync-deployments/blob/v8/HARDENING.md) |
 | v9 | [`v9`](https://github.com/chainguard-actions/Burnett01-rsync-deployments/tree/v9) | [`b8733f9`](https://github.com/Burnett01/rsync-deployments/commit/b8733f9f81fe2d9c29b756e57cd373429be7bae2) | — |
 
